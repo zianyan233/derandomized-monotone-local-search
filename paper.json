@@ -1,0 +1,24 @@
+{
+  "title": "Deterministic Sampling for Generalized Monotone Local Search",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "A deterministic eight-block sampler preserves the generalized monotone local search time bound, including preprocessing, for every optimizable positive integer extension cost with g(0) = 1. The sampler uses exponential space. The search is deterministic when extension is deterministic. An oracle lower bound shows why one-sided randomized extension alone does not imply a fully deterministic algorithm with that bound.",
+  "problemSources": [
+    {
+      "label": "SODA 2026 · Doron-Arad, Kulik and Shachnai, full version §6, “Monotone Local Search”, p. 31 (PDF p. 33)",
+      "url": "https://arxiv.org/pdf/2412.02217v2#page=33"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks six finite results on split selection, local and combined covers, the layer bound and hidden witnesses. Machine costs, extension success and adaptive query indistinguishability are proved in the paper.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This preprint has not been externally peer reviewed."
+}

@@ -1,27 +1,9 @@
-# Local automation and developer tools
-.codex-tasks/
+/lean/.lake/
+/verification/__pycache__/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
 .DS_Store
-.vscode/
-.idea/
-.env
-.env.*
-*.pem
-*.key
-
-# Lake and Python caches
-.lake/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# TeX intermediates. Retain the paper PDF and the verification logs.
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.synctex.gz
-paper/*.bbl
-paper/*.blg

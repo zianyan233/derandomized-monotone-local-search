@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1.1in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,xcolor}
-\usepackage{microtype}
+\usepackage{lmodern,microtype}
 \definecolor{ink}{RGB}{26,59,90}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
   pdftitle={Deterministic Sampling for Generalized Monotone Local Search},
@@ -205,6 +205,12 @@ remaining suffix seven times gives another implementation of
 \eqref{eq:split}. Each step replaces a ratio by two whose product is no
 larger. The choices need only the target counts in the blocks.
 
+After complementation, combining covers by target profile is the product
+construction of Gordon, Kuperberg and Patashnik~\cite[\S5]{gkp}. The
+weighted average selects a split without loss in the product of counting
+ratios. Using a constant number of blocks keeps preprocessing within the
+generalized search budget.
+
 \paragraph{Space and time.}
 Gaspers~\cite[Theorem~9.6]{gaspers} constructs balanced families in
 polynomial space with a subexponential overhead. Here we need only
@@ -340,6 +346,11 @@ I.~Doron-Arad, A.~Kulik and H.~Shachnai.
 F.~V.~Fomin, S.~Gaspers, D.~Lokshtanov and S.~Saurabh.
 Exact Algorithms via Monotone Local Search.
 \emph{Journal of the ACM} 66(2), 2019, pp.~1--23. \arxiv{1512.01621}.
+\bibitem{gkp}
+D.~M.~Gordon, G.~Kuperberg and O.~Patashnik.
+New constructions for covering designs.
+\href{https://doi.org/10.1002/jcd.3180030404}{doi:10.1002/jcd.3180030404}.
+\arxiv{math/9502238}.
 \bibitem{gaspers}
 S.~Gaspers. \emph{Monotone Local Search with Sample-Dependent Running Times}.
 \arxiv{2611.01774v1}, 2026.

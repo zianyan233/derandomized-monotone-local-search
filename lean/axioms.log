@@ -1,0 +1,6 @@
+'BlockSearch.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSearch.localCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSearch.oneProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSearch.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSearch.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSearch.hiddenOracle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,10 +1,12 @@
 cff-version: 1.2.0
+type: software
 message: "Please cite the preprint below when using this work."
 title: "Deterministic Sampling for Generalized Monotone Local Search"
 authors:
   - family-names: Wang
     given-names: Yuanhongde
     website: "https://github.com/zianyan233"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
 version: "1.0.0"
 date-released: 2026-12-15
@@ -22,5 +24,18 @@ preferred-citation:
     - family-names: Wang
       given-names: Yuanhongde
       website: "https://github.com/zianyan233"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
   notes: "Independent preprint, 15 December 2026."
+references:
+  - type: conference-paper
+    title: "You (Almost) Can't Beat Brute Force for 3-Matroid Intersection"
+    authors:
+      - family-names: Doron-Arad
+        given-names: Ilan
+      - family-names: Kulik
+        given-names: Ariel
+      - family-names: Shachnai
+        given-names: Hadas
+    year: 2026
+    doi: 10.1137/1.9781611978971.186
