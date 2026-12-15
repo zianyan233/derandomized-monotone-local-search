@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using this work."
+title: "Deterministic Sampling for Generalized Monotone Local Search"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    website: "https://github.com/zianyan233"
+license: MIT
+version: "1.0.0"
+date-released: 2026-12-15
+keywords:
+  - monotone local search
+  - derandomization
+  - exact algorithms
+  - set-inclusion families
+  - query complexity
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Deterministic Sampling for Generalized Monotone Local Search"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      website: "https://github.com/zianyan233"
+  year: 2026
+  notes: "Independent preprint, 15 December 2026."

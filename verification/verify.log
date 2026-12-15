@@ -1,0 +1,7 @@
+Local greedy covers, all b <= 10: 286
+Blocks=2, all n <= 12, profiles / outputs / target checks: 1372 13542 53248
+Blocks=3, all n <= 12, profiles / outputs / target checks: 2998 15332 53248
+Blocks=8, all n <= 12, profiles / outputs / target checks: 22560 34514 53248
+Rate inequalities and precomputation bound, all n <= 160: 355921
+All short transcript supports, 1 <= n <= 4: 26432
+PASS (integer and rational arithmetic)

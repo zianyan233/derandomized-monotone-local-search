@@ -1,0 +1,348 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage{microtype}
+\definecolor{ink}{RGB}{26,59,90}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Deterministic Sampling for Generalized Monotone Local Search},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={Exact algorithms and deterministic oracle query lower bounds}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Yuanhongde Wang}\hfill\textit{Generalized monotone local search}\hfill}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\scshape Independent preprint\enspace $\cdot$\enspace 15 December 2026\par}
+  \vspace{15pt}
+  {\LARGE\bfseries Deterministic Sampling for Generalized\\[4pt]
+  Monotone Local Search\par}
+  \vspace{13pt}
+  {\large Yuanhongde Wang\par}
+\end{center}
+\begin{abstract}
+Generalized monotone local search samples part of a possible solution and
+calls a parameterized algorithm to complete it. We give a deterministic
+sampler that preserves the running time
+$2^{n-\Phi_g(n)}\poly(|B|)$ of Doron-Arad, Kulik and Shachnai for every
+optimizable extension cost $g$, including preprocessing. The sampler uses
+exponential space. We split the universe into eight blocks and choose the
+sample sizes by averaging over the ways a sample can meet the blocks.
+The resulting search is deterministic for deterministic extension.
+One-sided randomized extension needs no additional random bits in the
+reduction. This distinction is necessary in the implicit set model. We give
+an oracle problem with polynomial-time randomized extension for which every
+correct deterministic algorithm makes at least $2^{n-1}$ queries in the
+worst case.
+\end{abstract}
+
+\section{The derandomization problem}
+Suppose that a solution is an unknown $k$-element subset of an $n$-element
+universe. How many $t$-element samples suffice to put one sample inside
+every possible solution? A fixed sample lies in $\binom{n-t}{k-t}$ targets.
+Counting incidences gives the lower bound
+\begin{equation}\label{eq:ratio}
+  R(n,k,t)=\frac{\binom nk}{\binom{n-t}{k-t}}
+           =\frac{\binom nt}{\binom kt},\qquad 0\le t\le k\le n .
+\end{equation}
+A uniform sample hits a fixed target with probability $1/R(n,k,t)$.
+This explains the same ratio in the randomized running time. The
+algorithmic challenge is to construct a cover close to this bound
+without first scanning every possible solution.
+
+Fomin, Gaspers, Lokshtanov and Saurabh~\cite{fgls} derandomized monotone
+local search for single-exponential extension costs with a subexponential
+overhead. Doron-Arad, Kulik and Shachnai~\cite{dks} extended the randomized
+method to more general costs. Here the savings over exhaustive search can
+be as small as a factor $2^{\Theta(\log^2 n)}$. Even a factor
+$2^{\Theta(n/\log n)}$ would erase such a saving. In the paragraph
+\emph{Monotone Local Search} of their
+\href{https://arxiv.org/pdf/2412.02217v2\#page=33}{full version}~\cite[Sec.~6, p.~31]{full},
+the authors pose the following open direction.
+\begin{quote}\small
+Thus, obtaining a useful derandomized algorithm for our generalization
+is an interesting direction for futue work.
+\end{quote}
+The quotation preserves the original spelling. The SODA 2026 publication
+is cited separately in~\cite{dks}. Section, theorem and equation numbers
+attributed to the authors below refer to the author-linked full version
+\arxiv{2412.02217v2}.
+
+\newpage
+\section{Model and results}
+We use the implicit set model of~\cite[Sec.~5.1]{full}. An instance has
+a finite ground set $E$ of size $n$, a family $\F\subseteq 2^E$, an
+encoding $B$ and an oracle $O:2^E\times\mathbb N\to\{0,1\}$. Given $B$
+and access to $O$, one can list $E$ and decide membership in $\F$ in
+time polynomial in $|B|$. In particular, $n$ is polynomially bounded in
+$|B|$. The task is to decide whether $\F$ is nonempty. We measure time
+on multitape oracle Turing machines. All logarithms have base two.
+
+An \emph{extension routine} on $X\subseteq E$ and integer $d\ge0$ seeks
+$Y\subseteq E\setminus X$ with $|Y|=d$ and $X\cup Y\in\F$. It returns
+such a set or a failure symbol. When an extension exists, a deterministic
+routine must find one, and a one-sided randomized routine must find one
+with probability at least $1/2$. Both routines must always return valid
+sets when they report success. This reading follows Definition~5.1,
+Algorithm~1 and Claim~5.21 of~\cite{full}. Membership handles $d=0$.
+
+Suppose the cost is at most $g(d)\poly(|B|)$, where $g$ takes positive
+integer values and $g(0)=1$. Following Definition~5.4 of~\cite{full},
+call $g$ \emph{optimizable} if, given $n,k$, one can compute a minimizing
+$t$ in polynomial time in $n$ for
+\begin{equation}\label{eq:opt}
+  \opt_g(n,k)=\min_{0\le t\le k} R(n,k,t)\,g(k-t).
+\end{equation}
+The optimizer need not print $g(k-t)$. For the exponent in
+Theorem~5.5 and equation~(7) of~\cite{full}, write
+\begin{equation}\label{eq:phi}
+ \Phi_g(n)=\max\left(\{0\}\cup
+ \left\{d\log\frac{n}{4d}-\log g(d): 1\le d\le\floor{n/4}\right\}\right).
+\end{equation}
+The zero option corresponds to membership testing. If the convention
+for natural numbers in~\cite[Sec.~2]{full} excludes zero from the maximum,
+adjoining zero only strengthens the time bound and handles $n<4$.
+
+\begin{theorem}[Deterministic sampling]\label{thm:main}
+For every optimizable $g$ as above, a deterministic reduction to
+extension decides nonemptiness within time
+\begin{equation}\label{eq:time}
+ \left(2^{3\ceil{n/8}}+\sum_{k=0}^n\opt_g(n,k)\right)\poly(|B|)
+ \ \le\ 2^{n-\Phi_g(n)}\poly(|B|).
+\end{equation}
+This includes preprocessing and all extension calls. The sampler uses
+exponential space. With deterministic extension the algorithm is
+deterministic. With one-sided randomized extension only those calls
+use randomness, and the algorithm has success probability
+at least $1/2$ on yes instances and no false positives.
+\end{theorem}
+
+\begin{theorem}[Oracle lower bound]\label{thm:lower}
+Some implicit set problem admits one-sided randomized extension with
+$g\equiv1$, yet every correct deterministic decision algorithm makes at
+least $2^{n-1}$ queries on the empty instance for each $n\ge1$.
+\end{theorem}
+
+The lower bound concerns the general oracle model. It makes no claim
+about the cost of deterministic extension for matroid intersection.
+
+\newpage
+\section{Building the sample families}
+A \emph{cover} for $(n,k,t)$ is a list of $t$-subsets of $E$ such that
+every $k$-subset contains a member. We count repetitions in every list.
+The first lemma builds covers on small blocks.
+
+\begin{lemma}[Local cover]\label{lem:local}
+For $0\le i\le p\le b$, a deterministic algorithm constructs a cover
+for $(b,p,i)$ of size at most $2(b+1)R(b,p,i)$ in time
+$8^b\poly(b+1)$.
+\end{lemma}
+\begin{proof}
+Let $N=\binom bi$ and $D=\binom pi$. Start with all $p$-sets as targets.
+Repeatedly choose an $i$-set contained in as many remaining targets as
+possible, breaking ties in a fixed order. Delete the targets it covers.
+With $u$ targets left there are $uD$ incidences with the $N$ candidates,
+so the chosen set removes at least $uD/N$ targets.
+
+Group the choices into batches of $q=\ceil{N/D}$, stopping when the
+target list empties. If a full batch starts at $u$ and ends at $r$,
+each step removed at least $rD/N$ targets. Hence
+$(u-r)N\ge qrD\ge rN$, so $r\le u/2$. The same bound holds for a
+short final batch. At most $b+1$ batches reduce the initial count
+of at most $2^b$ to zero. Since $N/D\ge1$, we have $q\le 2N/D$.
+This also covers $b=0$.
+
+Each step deletes at least one target, giving at most $2^b$ steps.
+For each of at most $2^b$ candidates, scan and rewind a list of at
+most $2^b$ target records, then mark deletions in one additional pass
+for the winner. Record operations take polynomial time in $b+1$.
+This proves the time bound including list construction.
+\end{proof}
+
+\begin{lemma}[Splitting the sample]\label{lem:split}
+Partition $E$ into eight blocks of sizes $b_1,\ldots,b_8$.
+Fix a target profile $p=(p_1,\ldots,p_8)$ with
+$0\le p_j\le b_j$ and $\sum_j p_j=k$. For $0\le t\le k$
+one can find in polynomial time integers $0\le i_j\le p_j$ summing to
+$t$ such that
+\begin{equation}\label{eq:split}
+  \prod_{j=1}^8 R(b_j,p_j,i_j)\le R(n,k,t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For admissible splits $i$ put $A_i=\prod_j\binom{b_j}{i_j}$ and
+$D_i=\prod_j\binom{p_j}{i_j}$. Counting the $t$-subsets of a fixed target
+of profile $p$ gives $\sum_i D_i=\binom kt$. Counting the $t$-subsets
+of $E$ with an admissible split gives $\sum_i A_i\le\binom nt$.
+Every $D_i$ is positive. The least ratio $A_i/D_i$ is at most its
+average with weights $D_i$, namely $(\sum_i A_i)/(\sum_i D_i)$.
+Enumerating at most $(n+1)^7$ splits and comparing by cross multiplication
+uses integers of $O(n+1)$ bits. Binomial coefficients can be tabulated
+by Pascal's recurrence.
+\end{proof}
+
+The proof works for two blocks as well. Splitting off one block from the
+remaining suffix seven times gives another implementation of
+\eqref{eq:split}. Each step replaces a ratio by two whose product is no
+larger. The choices need only the target counts in the blocks.
+
+\paragraph{Space and time.}
+Gaspers~\cite[Theorem~9.6]{gaspers} constructs balanced families in
+polynomial space with a subexponential overhead. Here we need only
+containment and allow exponential space. A constant number of blocks
+keeps the number of target profiles polynomial. The time to construct
+the local tables then fits within the budget in~\eqref{eq:time}.
+
+\newpage
+\section{The search and its running time}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Order $E$ by its listing and divide it into eight consecutive blocks of
+sizes differing by at most one. Empty blocks are allowed. Use
+Lemma~\ref{lem:local} to precompute the covers for every pair $(p,i)$
+on each block in time
+$2^{3\ceil{n/8}}\poly(n+1)$. The number of parameter pairs is polynomial.
+
+For each $k=0,\ldots,n$, choose a minimizing $t$ in~\eqref{eq:opt}.
+Enumerate all target profiles $p$ for this $k$. For each profile,
+choose a split by Lemma~\ref{lem:split} and enumerate the Cartesian
+product of the eight corresponding local covers. For each tuple take
+the union $X$ of its entries and call extension on $(X,k-t)$. Accept
+on the first success and reject if all calls fail.
+
+For a solution $S$ of size $k$, consider its profile. In each block
+some local sample lies inside the intersection of $S$ with the block.
+Their union is a $t$-set $X\subseteq S$, and $S\setminus X$ certifies a
+valid extension. Thus a deterministic routine succeeds by this call.
+Use fresh random bits for each randomized call. Conditional on reaching
+this call, its success probability is at least $1/2$. Earlier success
+only helps. Every success certifies a member of $\F$.
+
+For a single profile the number of tuples is at most
+\[
+ \prod_{j=1}^8\bigl(2(b_j+1)R(b_j,p_j,i_j)\bigr)
+ \le [2(n+1)]^8 R(n,k,t).
+\]
+There are at most $(n+1)^7$ profiles. Copying the eight selected lists
+to separate tapes for each profile costs at most a polynomial multiple
+of preprocessing. Use nested scans, rewinding an inner list after each
+pass. Each list is nonempty, so at every depth the number of records
+scanned is at most the full product of the list lengths. Rewinding
+at most doubles this cost. Clearing the visited portions of the
+extension tapes costs at most the call time up to a constant and
+polynomial setup. Thus each layer costs $\opt_g(n,k)\poly(|B|)$ in
+addition to the charged preprocessing. This proves the first bound.
+
+It remains to compare every layer with each option of~\eqref{eq:phi}.
+For $d=0$, taking $t=k$ costs $\binom nk\le2^n$. Fix $1\le d\le n/4$.
+When $k\ge d$, choose $t=k-d$. Cancelling factorials gives
+\[
+ R(n,k,k-d)=\frac{\binom{n+d}{k}}{\binom{n+d}{d}}
+ \le 2^{n+d}(d/n)^d ,
+ \qquad
+ \binom{n+d}{d}=\prod_{j=1}^d\frac{n+j}{j}\ge(n/d)^d .
+\]
+When $k<d$, take $t=k$. Then $\binom nk\le\binom nd$ and
+\[
+ \frac{\binom n{2d}}{\binom nd}
+ =\prod_{j=1}^d\frac{n-2d+j}{d+j}
+ \ge \left(\frac n{4d}\right)^d .
+\]
+Using $\binom n{2d}\le 2^n$ and $g(d)\ge 1$, in both cases $\opt_g(n,k)\le 2^n(4d/n)^d g(d)$.
+Minimizing over the options gives $2^{n-\Phi_g(n)}$. Finally,
+$\log x\le x$ for $x\ge1$ gives $\Phi_g(n)\le n/4$, so the benchmark
+is at least $2^{3n/4}$. It absorbs the preprocessing term, and the
+$n+1$ layers contribute only a polynomial factor.
+\end{proof}
+
+\newpage
+\section{Limits of derandomization}
+For example, let $g(d)=c^{d^2}$ with fixed integer $c\ge2$. This cost is
+optimizable by integer comparisons. Taking
+$d=\floor{\log n/(2\log c)}$ in~\eqref{eq:phi} for sufficiently large $n$
+gives
+\[
+ d\log\frac{n}{4d}-d^2\log c
+ =\frac{(\log n)^2}{4\log c}-O(\log n\log\log n).
+\]
+The deterministic reduction therefore retains the time bound
+$2^{n-\Omega(\log^2 n)}\poly(|B|)$. To determine whether one can also
+eliminate arbitrary internal randomness, we use the auxiliary oracle
+channels permitted in the implicit set model.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Take $E=[n]$, $B=1^n$ for $n\ge1$. The no instance has empty family and
+an all-zero oracle. Each yes instance has family $\{W\}$ for some
+$W\subseteq E$ and a set $M\subseteq 2^E$ of at least $2^{n-1}$ marked
+seeds. For $S\subseteq E$, define the oracle using indicator brackets by
+\[
+ O(S,1)=[S=W],\qquad O(S,2)=[S\in M],\qquad
+ O(S,j+2)=[S\in M]\,[j\in W]\quad(1\le j\le n).
+\]
+All other bits are zero. Listing $E$ and deciding membership in the
+family take polynomial time.
+
+At distance zero use membership. For $d>0$ draw a uniform subset $S$
+using $n$ fair bits. If channel~2 returns zero, report failure.
+Otherwise read $W$ in the remaining $n$ channels and return
+$W\setminus X$ exactly when $X\subseteq W$ and $|W\setminus X|=d$.
+Report failure in every other case. A valid extension, if one exists,
+is recovered with probability at least $1/2$. Reject $d>n$ up front,
+inspecting at most one more binary digit than the length of $n$ in
+canonical notation. This proves the cost guarantee for $g\equiv1$.
+
+Run a deterministic algorithm on the empty instance. If it stops after
+fewer than $2^{n-1}$ queries, the set $Q$ of first arguments it used has
+size below $2^{n-1}$. Choose $W$ outside $Q$ and mark $2^{n-1}$ other
+subsets outside $Q$. Every query made on the empty instance still returns
+zero. Induction on the transcript forces the same next query and finally
+the same answer on these opposite instances. This contradicts correctness.
+
+For $g\equiv1$, $t=0$ minimizes~\eqref{eq:opt}. Taking $d=\floor{n/8}$
+gives $\Phi_g(n)\ge\floor{n/8}$ for $n\ge8$. Since $|B|=n$, the bound
+in Theorem~\ref{thm:main} would be $o(2^n)$ for a fully deterministic
+algorithm, contradicting the query bound.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{dks}
+I.~Doron-Arad, A.~Kulik and H.~Shachnai.
+You (Almost) Can't Beat Brute Force for 3-Matroid Intersection.
+\emph{Proc. ACM--SIAM Symposium on Discrete Algorithms (SODA)}, 2026,
+pp.~5151--5171. \href{https://doi.org/10.1137/1.9781611978971.186}{doi:10.1137/1.9781611978971.186}.
+\bibitem{full}
+I.~Doron-Arad, A.~Kulik and H.~Shachnai.
+\emph{You (Almost) Can't Beat Brute Force for 3-Matroid Intersection}.
+\arxiv{2412.02217v2}, 2025. Full version linked from
+\href{https://sites.google.com/site/arielkulik/}{A.~Kulik's publication list}.
+\bibitem{fgls}
+F.~V.~Fomin, S.~Gaspers, D.~Lokshtanov and S.~Saurabh.
+Exact Algorithms via Monotone Local Search.
+\emph{Journal of the ACM} 66(2), 2019, pp.~1--23. \arxiv{1512.01621}.
+\bibitem{gaspers}
+S.~Gaspers. \emph{Monotone Local Search with Sample-Dependent Running Times}.
+\arxiv{2611.01774v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
