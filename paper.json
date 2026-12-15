@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks six finite results on split selection, local and combined covers, the layer bound and hidden witnesses. Machine costs, extension success and adaptive query indistinguishability are proved in the paper.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This preprint has not been externally peer reviewed."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal checks. This preprint has not been externally peer reviewed.",
+  "doi": "10.5281/zenodo.25224543",
+  "zenodoDoi": "10.5281/zenodo.25224543"
 }
